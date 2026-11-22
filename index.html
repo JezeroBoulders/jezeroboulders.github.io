@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jezero Boulders</title>
+<meta name="description" content="Full HiRISE mosaic of the Jezero Crater delta with CNN boulder detections. AGU26 poster EP13D.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000018">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000018'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23CD7B4E'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --space: #000018;      /* page background, from the talk */
+    --deep: #14142E;       /* raised surfaces */
+    --slate: #3A3A5C;      /* borders and dividers */
+    --fog: #9595A1;        /* secondary text */
+    --white: #FFFFFF;
+    --copper: #CD7B4E;     /* accent, from the talk */
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--space);
+    color: var(--white);
+    font-family: "Gisha", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  a { color: var(--copper); text-underline-offset: 0.2em; }
+  a:hover { color: var(--white); }
+  a:focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; border-radius: 2px; }
+
+  .page {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 56rem) {
+    .page { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); align-items: start; }
+    .intro { position: sticky; top: clamp(1.5rem, 5vw, 4rem); }
+  }
+
+  .intro { max-width: 34rem; }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.6rem, 7vw, 4.25rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .title {
+    margin: 0 0 1.75rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .authors { margin: 0 0 0.5rem; font-weight: 700; }
+  .affiliations { margin: 0 0 2rem; color: var(--fog); font-size: 0.95rem; line-height: 1.5; }
+  sup { font-size: 0.7em; line-height: 0; }
+
+  .summary { margin: 0 0 2rem; }
+
+  .facts { margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--slate); }
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--slate);
+  }
+  .facts dt { flex: 0 0 8.5rem; font-size: 1.5rem; font-weight: 700; color: var(--copper); }
+  .facts dd { margin: 0; color: var(--white); }
+
+  .visit { margin: 0; color: var(--fog); font-size: 0.95rem; }
+  .visit strong { color: var(--white); font-weight: 700; }
+
+  figure { margin: 0; }
+
+  .mosaic-link {
+    display: block;
+    border: 1px solid var(--slate);
+    background: #000;
+    line-height: 0;
+  }
+  .mosaic-link:hover { border-color: var(--copper); }
+  .mosaic-link img { width: 100%; height: auto; display: block; }
+
+  figcaption { margin-top: 0.9rem; font-size: 0.95rem; line-height: 1.5; color: var(--fog); }
+  figcaption .links { display: block; margin-top: 0.4rem; }
+  figcaption .links a { margin-right: 1.25rem; white-space: nowrap; }
+
+  footer {
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--slate);
+    color: var(--fog);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  footer p { margin: 0 0 0.25rem; max-width: 46rem; }
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <h1>Jezero Boulders</h1>
+      <p class="title">Constraining Flow Discharge in the Jezero Crater Delta from the Morphology of Displaced Boulders</p>
+
+      <p class="authors">Yuval Atias<sup>1</sup>, Lior Rubanenko<sup>1</sup>, Marisa C. Palucis<sup>2</sup></p>
+      <p class="affiliations">
+        <sup>1</sup> Department of Earth and Planetary Sciences, Tel Aviv University, Israel<br>
+        <sup>2</sup> Department of Earth Sciences, Dartmouth College, USA
+      </p>
+
+      <p class="summary">A neural network trained on HiRISE imagery found boulders across the whole Jezero Crater delta region on Mars. They cluster along the delta’s inverted channels and are not sorted downstream. The full mosaic with every detection is shown here.</p>
+
+      <dl class="facts">
+        <div><dt>~928k</dt><dd>boulders mapped</dd></div>
+        <div><dt>430 km²</dt><dd>of HiRISE mosaic covered</dd></div>
+        <div><dt>25 cm</dt><dd>per pixel</dd></div>
+      </dl>
+
+      <p class="visit"><strong>Visit the poster</strong> at AGU26, Monday 7 December 2026, Moscone Halls ABC (session EP13D).</p>
+    </section>
+
+    <figure>
+      <a class="mosaic-link" href="mosaic_overview.jpg" target="_blank" rel="noopener" aria-label="Open the full-size mosaic image in a new tab">
+        <img src="mosaic_overview.jpg" width="1076" height="2576" alt="Tall HiRISE mosaic of the Jezero Crater delta region on Mars. Detected boulders are drawn in red and cluster densely along the branching channels of the delta.">
+      </a>
+      <figcaption>
+        Full HiRISE mosaic of the Jezero Crater delta region. Red marks boulders detected by the neural network.
+        <span class="links">
+          <a href="mosaic_overview.jpg" target="_blank" rel="noopener">Open full size</a>
+          <a href="mosaic_overview.jpg" download>Download</a>
+        </span>
+      </figcaption>
+    </figure>
+
+    <footer>
+      <p>HiRISE imagery: NASA/JPL/University of Arizona. Boulder detections: Atias, Rubanenko and Palucis.</p>
+      <p>This page collects no data and uses no cookies. More material will be added here.</p>
+    </footer>
+  </main>
+</body>
+</html>
