@@ -75,11 +75,12 @@
   .bar nav a:hover { color: var(--white); }
   @media (max-width: 34rem) { .bar nav { gap: 0.3rem 0.95rem; } .bar nav a { font-size: 0.85rem; } }
 
-  /* ---------- Hero ---------- */
-  .hero { min-height: calc(100svh - var(--bar)); display: flex; align-items: center; padding-block: clamp(2rem, 5vh, 4.5rem); }
+  /* ---------- Hero: the title shows first; while scrolling it stays pinned and "collects" the summary lines ---------- */
+  .stage { position: relative; min-height: calc(100svh - var(--bar)); display: flex; align-items: center; padding-block: clamp(2rem, 5vh, 4.5rem); }
+  .stage > .wrap { position: relative; }
   .event { color: var(--copper-soft); font-size: 1.15rem; margin: 0 0 1.6rem; }
   h1 {
-    margin: 0 0 1.6rem;
+    margin: 0;
     max-width: 31ch;
     font-family: var(--serif);
     font-weight: 500;
@@ -89,23 +90,21 @@
     color: var(--white);
     text-wrap: balance;
   }
-  .lead { margin: 0 0 clamp(2.2rem, 6vh, 4rem); max-width: none; }
+  .lead { margin: clamp(1.8rem, 5vh, 3rem) 0 0; max-width: none; }
   /* the opening lines and the abstract share exactly the same text style */
   .lead, .abstract p { font-family: var(--sans); font-size: var(--reading); font-weight: 400; line-height: 1.6; color: var(--text); }
   .lead span { display: block; }
   @media (max-width: 52rem) { .lead span { display: inline; } }
 
-  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
-  .team .name { display: block; color: var(--white); font-family: var(--serif); font-size: 1.55rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.25rem; }
-  .team .role { display: block; color: var(--muted); font-size: 1.05rem; line-height: 1.45; margin-bottom: 0.55rem; }
-  .team .aff { display: block; color: var(--fog); font-size: 1rem; line-height: 1.45; }
-  .team .aff b { color: var(--text); font-weight: 600; }
-  .team .lab { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 1rem; line-height: 1.4; }
-  @media (max-width: 52rem) { .team { grid-template-columns: 1fr; gap: 1.6rem; } }
-
-  .scroll { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: clamp(2rem, 5vh, 3.6rem); color: var(--fog); font-size: 0.95rem; text-decoration: none; }
+  .cue { position: absolute; left: 0; right: 0; bottom: clamp(1rem, 3vh, 2rem); }
+  .scroll { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; color: var(--fog); font-size: 0.95rem; text-decoration: none; }
   .scroll::after { content: ""; width: 1px; height: 3rem; background: linear-gradient(var(--copper), transparent); }
   .scroll:hover { color: var(--white); }
+
+  /* scroll-driven mode (added by script; skipped for reduced motion) */
+  .js-scroll .stage { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); min-height: 0; padding-block: 0; }
+  .js-scroll .lead span { opacity: 0; }
+  .js-scroll .hero-head, .js-scroll .lead, .js-scroll .lead span { will-change: transform, opacity; }
 
   /* ---------- Sections ---------- */
   section.block { padding-block: clamp(4rem, 11vh, 8rem); scroll-margin-top: var(--bar); }
@@ -147,11 +146,22 @@
   .slot b { display: block; color: var(--copper-soft); font-weight: 600; margin-bottom: 0.2rem; }
 
   /* ---------- Contact ---------- */
+  .rows { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(2.8rem, 7vh, 5rem) clamp(1.5rem, 5vw, 6rem); align-items: start; }
+  @media (max-width: 52rem) { .rows { grid-template-columns: 1fr; gap: 1.2rem; } .rows h3 { margin-top: 1.8rem; } }
+  .rows h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; color: var(--white); }
   .person .name { display: block; color: var(--white); font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.2rem; }
-  .person .mail { word-break: break-word; }
-  .where { margin: 3rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); color: var(--muted); font-size: 1.02rem; }
-  @media (max-width: 52rem) { .where { grid-template-columns: 1fr; gap: 1.5rem; } }
-  .where strong { display: block; color: var(--white); font-weight: 600; margin-bottom: 0.25rem; }
+  .person .mail { word-break: break-word; font-size: 1.1rem; }
+
+  .team { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.1rem; }
+  .team li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "name aff" "role aff"; grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: 0.2rem; align-items: start; }
+  .team .name { grid-area: name; color: var(--white); font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
+  .team .role { grid-area: role; color: var(--muted); font-size: 1.02rem; line-height: 1.45; }
+  .team .aff { grid-area: aff; color: var(--fog); font-size: 0.98rem; line-height: 1.45; }
+  .team .aff b { color: var(--text); font-weight: 600; }
+  .team .lab { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
+  @media (max-width: 52rem) { .team { gap: 1.8rem; } .team li { grid-template-columns: 1fr; grid-template-areas: "name" "role" "aff"; row-gap: 0.15rem; } .team .aff { margin-top: 0.5rem; } }
+
+  .poster-info { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 
   footer { padding-block: 2.5rem 3rem; color: var(--fog); font-size: 0.92rem; line-height: 1.55; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
@@ -162,7 +172,7 @@
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-scroll');</script>
 </head>
 <body>
   <a class="skip" href="#abstract">Skip to content</a>
@@ -181,35 +191,20 @@
 
   <main id="top">
     <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="wrap">
-        <p class="event"><span>AGU Fall Meeting 2026, <span style="white-space:nowrap">Poster EP13D-2167</span></span></p>
-        <h1>Constraining Flow Discharge in the Jezero Crater Delta from the Morphology of Displaced Boulders</h1>
-        <p class="lead">
-          <span>~928k boulders mapped in the Jezero crater western delta fan on Mars using a CNN.</span>
-          <span>Boulders are found mainly on the delta’s channels and are not sorted downstream -</span>
-          <span>implying energetic, sediment-rich floods, consistent with previous estimates.</span>
-        </p>
-
-        <ul class="team" aria-label="Authors and advisors">
-          <li>
-            <span class="name">Yuval Atias</span>
-            <span class="role">M.Sc. student</span>
-            <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences<span class="lab">MAPS Lab<br>Machine Assisted Planetary Science</span></span>
-          </li>
-          <li>
-            <span class="name">Lior Rubanenko</span>
-            <span class="role">Assistant Professor of Planetary Science</span>
-            <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences<span class="lab">MAPS Lab<br>Machine Assisted Planetary Science</span></span>
-          </li>
-          <li>
-            <span class="name">Marisa C. Palucis</span>
-            <span class="role">Associate Professor of Earth Sciences</span>
-            <span class="aff"><b>Dartmouth College</b><br>Department of Earth Sciences<span class="lab">Palucis Lab</span></span>
-          </li>
-        </ul>
-
-        <a class="scroll" href="#abstract">Scroll to see more</a>
+    <section class="hero" id="hero">
+      <div class="stage">
+        <div class="wrap">
+          <div class="hero-head">
+            <p class="event">AGU Fall Meeting 2026, <span style="white-space:nowrap">Poster EP13D-2167</span></p>
+            <h1>Constraining Flow Discharge in the Jezero Crater Delta from the Morphology of Displaced Boulders</h1>
+          </div>
+          <p class="lead">
+            <span>~928k boulders mapped in the Jezero crater western delta fan on Mars using a CNN.</span>
+            <span>Boulders are found mainly on the delta’s channels and are not sorted downstream -</span>
+            <span>implying energetic, sediment-rich floods, consistent with previous estimates.</span>
+          </p>
+        </div>
+        <div class="cue"><div class="wrap"><a class="scroll" href="#abstract">Scroll to see more</a></div></div>
       </div>
     </section>
 
@@ -296,18 +291,35 @@
     <!-- ================= CONTACT ================= -->
     <section class="block" id="contact">
       <div class="wrap">
-        <div class="head reveal">
+        <div class="rows reveal">
           <h2>Contact</h2>
           <div class="prose">
             <p>Questions and collaboration are welcome. Find us at the poster or use the email address below.</p>
             <p class="person"><span class="name">Yuval Atias</span>
               <a class="mail" data-u="yuvalatias" data-d="mail.tau.ac.il" href="#contact">yuvalatias [at] mail.tau.ac.il</a></p>
           </div>
-        </div>
 
-        <div class="where reveal">
-          <p><strong>Tel Aviv University</strong>Department of Earth and Planetary Sciences</p>
-          <p><strong>Visit the poster</strong>AGU Fall Meeting 2026, Monday 7 December, 14:15 to 17:45 PST<br>Moscone Halls ABC, session: Planetary Surface Processes and Evolution Across the Solar System II, Poster Board Number <span style="white-space:nowrap">EP13D-2167</span></p>
+          <h3>Authors and advisors</h3>
+          <ul class="team" aria-label="Authors and advisors">
+            <li>
+              <span class="name">Yuval Atias</span>
+              <span class="role">M.Sc. student</span>
+              <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences<span class="lab">MAPS Lab<br>Machine Assisted Planetary Science</span></span>
+            </li>
+            <li>
+              <span class="name">Lior Rubanenko</span>
+              <span class="role">Assistant Professor of Planetary Science</span>
+              <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences<span class="lab">MAPS Lab<br>Machine Assisted Planetary Science</span></span>
+            </li>
+            <li>
+              <span class="name">Marisa C. Palucis</span>
+              <span class="role">Associate Professor of Earth Sciences</span>
+              <span class="aff"><b>Dartmouth College</b><br>Department of Earth Sciences<span class="lab">Palucis Lab</span></span>
+            </li>
+          </ul>
+
+          <h3>Visit the poster</h3>
+          <p class="poster-info">AGU Fall Meeting 2026, Monday 7 December, 14:15 to 17:45 PST<br>Moscone Halls ABC, session: Planetary Surface Processes and Evolution Across the Solar System II,<br>Poster Board Number <span style="white-space:nowrap">EP13D-2167</span></p>
         </div>
       </div>
     </section>
@@ -327,6 +339,50 @@
     a.href = 'mailto:' + addr;
     a.textContent = addr;
   });
+
+  // Opening: the title shows first; scrolling keeps it pinned while the summary lines rise up and gather beneath it
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('js-scroll')) return;
+    var hero = document.getElementById('hero'), stage = hero.querySelector('.stage'),
+        head = hero.querySelector('.hero-head'), lead = hero.querySelector('.lead'),
+        lines = [].slice.call(lead.children), cue = hero.querySelector('.cue'), bar = document.querySelector('.bar');
+    var D = 600, shift = 0, stageH = 600, barH = 60, ticking = false;
+    function clamp(x) { return Math.min(1, Math.max(0, x)); }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function measure() {
+      barH = bar.offsetHeight; root.style.setProperty('--bar', barH + 'px');
+      var vh = window.innerHeight; stageH = vh - barH; D = Math.max(420, vh * 0.9);
+      lead.style.transform = ''; head.style.transform = '';
+      shift = (lead.offsetHeight + parseFloat(getComputedStyle(lead).marginTop)) / 2;   // the title alone sits centred; the group re-centres as lines arrive
+      hero.style.height = (stageH + D * 1.15) + 'px';
+    }
+    function update() {
+      ticking = false;
+      var p = clamp((barH - hero.getBoundingClientRect().top) / D), e = ease(p), travel = 0.22 * stageH;
+      head.style.transform = 'translate3d(0,' + ((1 - e) * shift).toFixed(1) + 'px,0)';
+      var inline = getComputedStyle(lines[0]).display === 'inline';
+      if (inline) {                                            // narrow screens: lines flow as one paragraph
+        var qa = clamp((p - 0.2) / 0.5);
+        lead.style.transform = 'translate3d(0,' + ((1 - easeOut(qa)) * travel).toFixed(1) + 'px,0)';
+        lines.forEach(function (l, i) { l.style.transform = ''; l.style.opacity = clamp((p - (0.2 + 0.12 * i)) / 0.3).toFixed(3); });
+      } else {                                                 // wide screens: each line arrives in turn
+        lead.style.transform = '';
+        lines.forEach(function (l, i) {
+          var q = clamp((p - (0.22 + 0.17 * i)) / 0.34);
+          l.style.opacity = q.toFixed(3);
+          l.style.transform = 'translate3d(0,' + ((1 - easeOut(q)) * travel).toFixed(1) + 'px,0)';
+        });
+      }
+      cue.style.opacity = (1 - clamp(p / 0.2)).toFixed(3);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); update(); });
+    window.addEventListener('load', function () { measure(); update(); });
+    measure(); update();
+  })();
   // Gentle reveal as sections scroll into view
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
