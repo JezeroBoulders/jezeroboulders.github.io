@@ -3,157 +3,382 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jezero Boulders</title>
-<meta name="description" content="Full HiRISE mosaic of the Jezero Crater delta with CNN boulder detections. AGU26 poster EP13D.">
+<title>Jezero Boulders | Flow discharge in the Jezero delta from displaced boulders</title>
+<meta name="description" content="Mapping about 928,000 boulders on the Jezero Crater delta with a neural network to constrain ancient flood discharge. Tel Aviv University and Dartmouth College. AGU Fall Meeting 2026.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000018">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jezero Boulders">
+<meta property="og:description" content="Constraining flow discharge in the Jezero Crater delta from the morphology of displaced boulders. Tel Aviv University and Dartmouth College.">
+<meta property="og:url" content="https://jezeroboulders.github.io/">
+<meta property="og:image" content="https://jezeroboulders.github.io/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000018'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23CD7B4E'/%3E%3C/svg%3E">
+
 <style>
   :root {
-    --space: #000018;      /* page background, from the talk */
-    --deep: #14142E;       /* raised surfaces */
-    --slate: #3A3A5C;      /* borders and dividers */
-    --fog: #9595A1;        /* secondary text */
+    --space: #000018;
+    --panel: rgba(12, 12, 38, 0.66);
+    --slate: #3A3A5C;
+    --line: rgba(149, 149, 161, 0.24);
+    --text: #E6E6EE;
+    --muted: #B4B4C2;
+    --fog: #9595A1;
     --white: #FFFFFF;
-    --copper: #CD7B4E;     /* accent, from the talk */
+    --copper: #CD7B4E;
+    --copper-soft: #E3996F;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Gisha", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
     margin: 0;
     background: var(--space);
-    color: var(--white);
-    font-family: "Gisha", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    position: relative;
+    min-height: 100vh;
   }
 
-  a { color: var(--copper); text-underline-offset: 0.2em; }
+  /* Space wallpaper: fixed layer, with a soft veil so text always stays readable */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: var(--space) url("bg-space.jpg") center / cover no-repeat;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 24, 0.20) 0%, rgba(0, 0, 24, 0.50) 100%);
+    pointer-events: none;
+  }
+
+  a { color: var(--copper-soft); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   a:hover { color: var(--white); }
-  a:focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; border-radius: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; border-radius: 2px; }
 
-  .page {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem);
-    display: grid;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    grid-template-columns: 1fr;
+  .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--white); color: #000; padding: 0.5rem 0.9rem; z-index: 100; }
+  .skip:focus { left: 0.5rem; }
+
+  .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ---------- Top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(0, 0, 24, 0.58);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.6rem; flex-wrap: wrap; padding-block: 0.4rem; }
+  .brand { color: var(--white); font-family: var(--serif); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; }
+  .brand i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--copper); }
+  .bar nav { display: flex; gap: 1.6rem; }
+  .bar nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; border-bottom: 1px solid transparent; }
+  .bar nav a:hover { color: var(--white); border-bottom-color: var(--copper); }
+  @media (max-width: 34rem) { .bar nav { gap: 1.1rem; } .bar nav a { font-size: 0.88rem; } }
 
-  @media (min-width: 56rem) {
-    .page { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); align-items: start; }
-    .intro { position: sticky; top: clamp(1.5rem, 5vw, 4rem); }
-  }
-
-  .intro { max-width: 34rem; }
-
+  /* ---------- Hero ---------- */
+  .hero { min-height: calc(100svh - 3.6rem); display: flex; align-items: center; padding-block: clamp(3rem, 8vh, 6rem); }
+  .event { display: flex; align-items: center; gap: 0.9rem; color: var(--copper-soft); font-size: 1rem; margin: 0 0 1.6rem; }
+  .event::before { content: ""; width: 2.6rem; height: 2px; background: var(--copper); }
   h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(2.6rem, 7vw, 4.25rem);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .title {
-    margin: 0 0 1.75rem;
-    font-size: 1.25rem;
-    line-height: 1.4;
-    font-weight: 400;
+    margin: 0 0 1.4rem;
+    max-width: 25ch;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.7vw, 3.8rem);
+    line-height: 1.07;
+    letter-spacing: -0.012em;
     color: var(--white);
+    text-wrap: balance;
+  }
+  .lead { margin: 0 0 clamp(2rem, 5vh, 3.2rem); color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); max-width: 40rem; }
+  .lead strong { color: var(--white); font-weight: 600; }
+
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .team li { padding: 1.15rem 1.5rem 0.2rem 0; }
+  .team li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .team .name { display: block; color: var(--white); font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.2rem; }
+  .team .role { display: block; color: var(--muted); font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.45rem; }
+  .team .aff { display: block; color: var(--fog); font-size: 0.92rem; line-height: 1.45; }
+  .team .aff b { color: var(--text); font-weight: 600; }
+  @media (max-width: 52rem) {
+    .team { grid-template-columns: 1fr; }
+    .team li, .team li + li { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
   }
 
-  .authors { margin: 0 0 0.5rem; font-weight: 700; }
-  .affiliations { margin: 0 0 2rem; color: var(--fog); font-size: 0.95rem; line-height: 1.5; }
-  sup { font-size: 0.7em; line-height: 0; }
+  .scroll { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: clamp(2rem, 5vh, 3.4rem); color: var(--fog); font-size: 0.9rem; text-decoration: none; }
+  .scroll::after { content: ""; width: 1px; height: 2.8rem; background: linear-gradient(var(--copper), transparent); }
+  .scroll:hover { color: var(--white); }
 
-  .summary { margin: 0 0 2rem; }
+  /* ---------- Sections ---------- */
+  section.block { padding-block: clamp(3.5rem, 9vh, 6.5rem); border-top: 1px solid var(--line); scroll-margin-top: 3.6rem; }
+  .head { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  @media (max-width: 52rem) { .head { grid-template-columns: 1fr; gap: 1.25rem; } }
+  h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; color: var(--white); }
+  h2::before { content: ""; display: block; width: 2.4rem; height: 2px; background: var(--copper); margin-bottom: 1rem; }
+  .prose { max-width: 44rem; }
+  .prose p { margin: 0 0 1.1rem; }
 
-  .facts { margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--slate); }
-  .facts div {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--slate);
-  }
-  .facts dt { flex: 0 0 8.5rem; font-size: 1.5rem; font-weight: 700; color: var(--copper); }
-  .facts dd { margin: 0; color: var(--white); }
+  /* placeholders: clearly visible so nothing is forgotten */
+  .ph { color: var(--copper-soft); border-bottom: 1px dashed rgba(205, 123, 78, 0.65); }
 
-  .visit { margin: 0; color: var(--fog); font-size: 0.95rem; }
-  .visit strong { color: var(--white); font-weight: 700; }
+  .findings { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--line); counter-reset: f; }
+  .findings li { counter-increment: f; display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .findings li::before { content: counter(f); color: var(--copper); font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.35; }
+  .findings strong { color: var(--white); font-weight: 600; }
 
-  figure { margin: 0; }
+  /* ---------- Mosaic ---------- */
+  .mosaic-grid { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: 2.6rem; align-items: start; }
+  @media (max-width: 52rem) { .mosaic-grid { grid-template-columns: 1fr; } }
+  .facts { margin: 0; padding: 0; border-top: 1px solid var(--line); position: sticky; top: 5.5rem; }
+  @media (max-width: 52rem) { .facts { position: static; } }
+  .facts div { padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: var(--copper-soft); }
+  .facts dd { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .legend { margin: 1.1rem 0 0; color: var(--fog); font-size: 0.9rem; line-height: 1.5; }
+  .legend span { display: inline-block; width: 0.8rem; height: 0.8rem; background: #FF0000; margin-right: 0.45rem; vertical-align: -0.05rem; }
 
-  .mosaic-link {
-    display: block;
-    border: 1px solid var(--slate);
-    background: #000;
-    line-height: 0;
-  }
-  .mosaic-link:hover { border-color: var(--copper); }
-  .mosaic-link img { width: 100%; height: auto; display: block; }
+  figure.mosaic { margin: 0; justify-self: center; width: min(100%, 34rem); }
+  .mosaic a.img { display: block; border: 1px solid var(--slate); background: #000; line-height: 0; transition: border-color .2s; }
+  .mosaic a.img:hover { border-color: var(--copper); }
+  .mosaic img { width: 100%; height: auto; display: block; }
+  .mosaic figcaption { margin-top: 0.9rem; color: var(--fog); font-size: 0.92rem; line-height: 1.5; }
+  .mosaic figcaption a { margin-right: 1.2rem; white-space: nowrap; }
 
-  figcaption { margin-top: 0.9rem; font-size: 0.95rem; line-height: 1.5; color: var(--fog); }
-  figcaption .links { display: block; margin-top: 0.4rem; }
-  figcaption .links a { margin-right: 1.25rem; white-space: nowrap; }
+  /* ---------- Results placeholders ---------- */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.6rem; }
+  @media (max-width: 52rem) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 1.4rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .card h3 { margin: 0 0 0.35rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--white); line-height: 1.25; }
+  .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.97rem; line-height: 1.55; }
+  .slot { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: 1rem; border: 1px dashed rgba(149, 149, 161, 0.45); color: var(--fog); font-size: 0.9rem; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 10px, transparent 10px 20px); }
+  .slot b { display: block; color: var(--copper-soft); font-weight: 600; margin-bottom: 0.2rem; }
 
-  footer {
-    grid-column: 1 / -1;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--slate);
-    color: var(--fog);
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-  footer p { margin: 0 0 0.25rem; max-width: 46rem; }
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 2.4rem; border-top: 1px solid var(--line); }
+  .contact-grid .person { padding: 1.15rem 1.5rem 1rem 0; }
+  .contact-grid .person + .person { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  @media (max-width: 52rem) { .contact-grid { grid-template-columns: 1fr; } .contact-grid .person, .contact-grid .person + .person { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--line); } }
+  .person .name { display: block; color: var(--white); font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.15rem; }
+  .person .mail { word-break: break-word; }
+  .where { margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; color: var(--muted); font-size: 0.97rem; }
+  @media (max-width: 52rem) { .where { grid-template-columns: 1fr; gap: 1.4rem; } }
+  .where strong { display: block; color: var(--white); font-weight: 600; margin-bottom: 0.2rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2rem 2.6rem; color: var(--fog); font-size: 0.88rem; line-height: 1.55; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+  footer p { margin: 0; max-width: 46rem; }
+
+  /* gentle reveal on scroll (only when JavaScript is available) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main class="page">
-    <section class="intro">
-      <h1>Jezero Boulders</h1>
-      <p class="title">Constraining Flow Discharge in the Jezero Crater Delta from the Morphology of Displaced Boulders</p>
+  <a class="skip" href="#abstract">Skip to content</a>
 
-      <p class="authors">Yuval Atias<sup>1</sup>, Lior Rubanenko<sup>1</sup>, Marisa C. Palucis<sup>2</sup></p>
-      <p class="affiliations">
-        <sup>1</sup> Department of Earth and Planetary Sciences, Tel Aviv University, Israel<br>
-        <sup>2</sup> Department of Earth Sciences, Dartmouth College, USA
-      </p>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><i aria-hidden="true"></i>Jezero Boulders</a>
+      <nav aria-label="Sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#mosaic">Mosaic</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-      <p class="summary">A neural network trained on HiRISE imagery found boulders across the whole Jezero Crater delta region on Mars. They cluster along the delta’s inverted channels and are not sorted downstream. The full mosaic with every detection is shown here.</p>
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="event"><span>AGU Fall Meeting 2026, <span style="white-space:nowrap">Poster EP13D-2167</span></span></p>
+        <h1>Constraining Flow Discharge in the Jezero Crater Delta from the Morphology of Displaced Boulders</h1>
+        <p class="lead"><strong>Tel Aviv University</strong> and <strong>Dartmouth College</strong>. A neural network maps about 928,000 boulders across the western delta fan of Jezero Crater, Mars, and their distribution is used to estimate the floods that moved them.</p>
 
-      <dl class="facts">
-        <div><dt>~928k</dt><dd>boulders mapped</dd></div>
-        <div><dt>430 km²</dt><dd>of HiRISE mosaic covered</dd></div>
-        <div><dt>25 cm</dt><dd>per pixel</dd></div>
-      </dl>
+        <ul class="team" aria-label="Authors and advisors">
+          <li>
+            <span class="name">Yuval Atias</span>
+            <span class="role"><span class="ph">[Position, e.g. M.Sc. student]</span></span>
+            <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences</span>
+          </li>
+          <li>
+            <span class="name">Lior Rubanenko</span>
+            <span class="role">Assistant Professor of Planetary Science</span>
+            <span class="aff"><b>Tel Aviv University</b><br>Department of Earth and Planetary Sciences</span>
+          </li>
+          <li>
+            <span class="name">Marisa C. Palucis</span>
+            <span class="role"><span class="ph">[Position]</span></span>
+            <span class="aff"><b>Dartmouth College</b><br>Department of Earth Sciences</span>
+          </li>
+        </ul>
 
-      <p class="visit"><strong>Visit the poster</strong> at AGU26, Monday 7 December 2026, Moscone Halls ABC (session EP13D).</p>
+        <a class="scroll" href="#abstract">Scroll to the abstract</a>
+      </div>
     </section>
 
-    <figure>
-      <a class="mosaic-link" href="mosaic_overview.jpg" target="_blank" rel="noopener" aria-label="Open the full-size mosaic image in a new tab">
-        <img src="mosaic_overview.jpg" width="1076" height="2576" alt="Tall HiRISE mosaic of the Jezero Crater delta region on Mars. Detected boulders are drawn in red and cluster densely along the branching channels of the delta.">
-      </a>
-      <figcaption>
-        Full HiRISE mosaic of the Jezero Crater delta region. Red marks boulders detected by the neural network.
-        <span class="links">
-          <a href="mosaic_overview.jpg" target="_blank" rel="noopener">Open full size</a>
-        </span>
-      </figcaption>
-    </figure>
+    <!-- ================= ABSTRACT ================= -->
+    <section class="block" id="abstract">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Abstract</h2>
+          <div class="prose">
+            <p><span class="ph">[Abstract text goes here. Paste the final AGU abstract (ID 2091075); it can run to several paragraphs.]</span></p>
+            <ol class="findings" aria-label="Key findings">
+              <li><span><strong>928,600 boulders mapped</strong> with a CNN across the western delta fan, characterizing their size and density.</span></li>
+              <li><span><strong>Boulders concentrate in channels</strong> and are not sorted downstream, which points to flood transport.</span></li>
+              <li><span><strong>Terrestrial-like discharge</strong> consistent with previous estimates, implying energetic, sediment-rich floods.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      <p>HiRISE imagery: NASA/JPL/University of Arizona. Boulder detections: Atias, Rubanenko and Palucis.</p>
-      <p>This page collects no data and uses no cookies. More material will be added here.</p>
-    </footer>
+    <!-- ================= MOSAIC ================= -->
+    <section class="block" id="mosaic">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>The full mapped mosaic</h2>
+          <div class="prose">
+            <p>Every boulder detected by the network across the full HiRISE mosaic of the Jezero delta region, drawn in red. Detections gather along the branching, inverted channels of the delta.</p>
+          </div>
+        </div>
+
+        <div class="mosaic-grid">
+          <div class="reveal">
+            <dl class="facts">
+              <div><dt>928,600</dt><dd>boulders mapped</dd></div>
+              <div><dt>430 km²</dt><dd>of HiRISE mosaic covered</dd></div>
+              <div><dt>25 cm</dt><dd>per pixel</dd></div>
+            </dl>
+            <p class="legend"><span aria-hidden="true"></span>Red marks show detected boulders.</p>
+          </div>
+
+          <figure class="mosaic reveal">
+            <a class="img" href="mosaic_overview.jpg" target="_blank" rel="noopener" aria-label="Open the full-size mosaic image in a new tab">
+              <img src="mosaic_overview.jpg" width="1076" height="2576" loading="lazy" decoding="async" alt="Tall HiRISE mosaic of the Jezero Crater delta region on Mars. Detected boulders are drawn in red and cluster densely along the branching channels of the delta.">
+            </a>
+            <figcaption>
+              Full HiRISE mosaic of the Jezero Crater delta region with CNN boulder detections.
+              <a href="mosaic_overview.jpg" target="_blank" rel="noopener">Open full size</a>
+              <span class="ph">[Interactive high-resolution version: coming soon]</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS (placeholders) ================= -->
+    <section class="block" id="results">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Results</h2>
+          <div class="prose">
+            <p><span class="ph">[Short introduction to the results. To be written.]</span></p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <h3>Boulder density and size</h3>
+            <p><span class="ph">[Short description]</span></p>
+            <div class="slot"><span><b>Figure placeholder</b>Density and size maps of the delta</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>No downstream sorting</h3>
+            <p><span class="ph">[Short description]</span></p>
+            <div class="slot"><span><b>Figure placeholder</b>Boulder diameter along channels</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Flow velocity and discharge</h3>
+            <p><span class="ph">[Short description]</span></p>
+            <div class="slot"><span><b>Figure placeholder</b>Velocity and discharge estimates</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Detection method</h3>
+            <p><span class="ph">[Short description]</span></p>
+            <div class="slot"><span><b>Figure placeholder</b>CNN boulder detection examples</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="block" id="contact">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2>Contact</h2>
+          <div class="prose">
+            <p>Questions, collaboration or access to the data are welcome. Write to any of us, or find us at the poster.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="person">
+            <span class="name">Yuval Atias</span>
+            <a class="mail" data-u="yuvalatias" data-d="mail.tau.ac.il" href="#contact">yuvalatias [at] mail.tau.ac.il</a>
+          </div>
+          <div class="person">
+            <span class="name">Lior Rubanenko</span>
+            <a class="mail" data-u="liorr" data-d="tauex.tau.ac.il" href="#contact">liorr [at] tauex.tau.ac.il</a>
+          </div>
+          <div class="person">
+            <span class="name">Marisa C. Palucis</span>
+            <span class="ph">[Email address]</span>
+          </div>
+        </div>
+
+        <div class="where reveal">
+          <p><strong>Tel Aviv University</strong>Department of Earth and Planetary Sciences<br><span class="ph">[Address, optional]</span></p>
+          <p><strong>Visit the poster</strong>AGU Fall Meeting 2026, Monday 7 December, 14:15 to 17:45 PST<br>Moscone Halls ABC, session EP13D, board <span style="white-space:nowrap">EP13D-2167</span></p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p>HiRISE imagery: NASA/JPL/University of Arizona. Boulder detections: Atias, Rubanenko and Palucis.</p>
+      <p>This site collects no data and uses no cookies.</p>
+    </div>
+  </footer>
+
+<script>
+  // Assemble email links in the browser so addresses are not sitting in the page source as plain text
+  document.querySelectorAll('a.mail').forEach(function (a) {
+    var addr = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
+  // Gentle reveal as sections scroll into view
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
 </body>
 </html>
