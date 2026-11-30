@@ -122,13 +122,17 @@
   .refs a { word-break: break-all; }
 
   /* collapsible abstract: a glimpse first, full text on demand (without JavaScript the full text just shows) */
-  .abstract { transition: max-height 0.7s cubic-bezier(.4, 0, .2, 1); }
-  .abstract.is-collapsed { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+  .collapsible { transition: max-height 0.7s cubic-bezier(.4, 0, .2, 1); }
+  .collapsible.is-collapsed { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
   .more { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.07); color: var(--text); border: 0; border-radius: 999px; padding: 0.7rem 1.5rem; font: inherit; font-size: 1rem; cursor: pointer; transition: background .2s, color .2s; }
   .more:hover { background: rgba(205, 123, 78, 0.24); color: var(--white); }
   .more::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform .3s; }
   .more[aria-expanded="true"]::after { transform: translateY(0.1em) rotate(-135deg); }
-  @media (prefers-reduced-motion: reduce) { .abstract { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .collapsible { transition: none; } }
+  .biblio { margin: 0; padding: 0 0 0 1.2rem; max-width: 50rem; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+  .biblio li { margin: 0 0 0.9rem; padding-left: 0.2rem; }
+  .biblio li::marker { color: var(--copper); }
+  .biblio a { word-break: break-all; }
   /* tighter spacing so the mosaic peeks in right after the abstract glimpse */
   #abstract { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
   #mosaic { padding-top: clamp(1.5rem, 4vh, 3rem); }
@@ -160,8 +164,8 @@
   /* ---------- Contact ---------- */
   .rows { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(2.8rem, 7vh, 5rem) clamp(1.5rem, 5vw, 6rem); align-items: start; }
   @media (max-width: 52rem) { .rows { grid-template-columns: 1fr; gap: 1.2rem; } .rows h3 { margin-top: 1.8rem; } }
+  .rows.tight { row-gap: clamp(1.3rem, 3.2vh, 2.2rem); }
   .rows h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; color: var(--white); }
-  .person .name { display: block; color: var(--white); font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.2rem; }
   .person .mail { word-break: break-word; font-size: 1.1rem; }
 
   .team { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.1rem; }
@@ -223,19 +227,33 @@
     <!-- ================= ABSTRACT ================= -->
     <section class="block" id="abstract">
       <div class="wrap">
-        <div class="head reveal">
+        <div class="rows tight reveal">
           <h2>Abstract</h2>
           <div class="prose">
-            <div class="abstract" id="abstract-text">
+            <div class="abstract collapsible" id="abstract-text">
               <p>Ancient fluvial systems on Mars provide key evidence for its hydrologic and climatic history, but the magnitude and duration of surface water flow on the planet remain poorly constrained. Jezero crater, which hosts one of the best-preserved delta deposits on Mars, offers a unique opportunity to investigate these primordial fluvial processes. Specifically, surveys by the High-Resolution Imaging Science Experiment (HiRISE; resolution 25&nbsp;cm/px) and the Mars 2020 Perseverance rover have uncovered a population of large (&gt;1&nbsp;m) boulders scattered across the delta, the inlet channels and the inverted channels<sup>(1)</sup>. Spectroscopic evidence demonstrate these boulders were displaced - either from outside the crater or from the eroded crater rim<sup>(2)</sup>. Here, we use the well-studied link between the morphology of displaced boulder fields and the properties of the flow that displaced them to constrain flow discharge and sediment content.</p>
               <p>We train the You Only Look Once (YOLO26) object detection convolutional neural network on 52,822 manually labeled boulders to map their distribution across the Jezero basin. Then, we use the model in inference mode to map 928,600 boulders in an area spanning 430&nbsp;km². To characterize this population quantitatively, we examined spatial variations in boulder density (along and across channel) and compute boulder-size frequency distributions. Our analysis shows boulders are primarily concentrated along the crater rim, the delta fan and the inverted channels - where they demonstrate poor along-channel downstream sorting and peak concentration near the channel center.</p>
               <p>These results support transport of the delta and inverted-channel boulders into the crater by sediment-rich flow. The poor downstream sorting indicates that transport was not competence-limited: the flow exceeded the entrainment threshold for the largest available clasts along its runout, consistent with repeated high-energy events rather than a single flood. Scaling established competence relations to the 98th-percentile clast (≈3.1&nbsp;m) yields a discharge two times higher than prior estimates<sup>(1)</sup>, comparable to mid-size terrestrial river floods.</p>
               <ol class="refs" aria-label="References">
-                <li><span>(1)</span> N. Mangold et al. Science <b>374</b>, 711-717 (2021). <a href="https://science.org/doi/10.1126/science.abl4051" target="_blank" rel="noopener">https://science.org/doi/10.1126/science.abl4051</a></li>
-                <li><span>(2)</span> Kathir, B. S. et al. (2025). JGR 130, e2024JE008702. <a href="https://doi.org/10.1029/2024JE008702" target="_blank" rel="noopener">https://doi.org/10.1029/2024JE008702</a></li>
+                <li><span>(1)</span> N. Mangold et al., Perseverance rover reveals an ancient delta-lake system and flood deposits at Jezero crater, Mars. Science <b>374</b>, 711-717 (2021). DOI: <a href="https://doi.org/10.1126/science.abl4051" target="_blank" rel="noopener">10.1126/science.abl4051</a></li>
+                <li><span>(2)</span> Kathir, B. S., Rice, M. S., Horgan, B. H. N., Mandon, L., Johnson, J. R., Stack, K. M., et al. (2025). Multispectral observations of float rocks used to investigate the origin of boulders on the western Jezero fan front, Mars. Journal of Geophysical Research: Planets, 130, e2024JE008702. <a href="https://doi.org/10.1029/2024JE008702" target="_blank" rel="noopener">https://doi.org/10.1029/2024JE008702</a></li>
               </ol>
             </div>
             <button class="more" type="button" aria-expanded="false" aria-controls="abstract-text" hidden>Read more</button>
+          </div>
+
+          <h3>Additional sources</h3>
+          <div class="prose sources" id="sources">
+              <div class="sources-body collapsible" id="sources-text">
+                <ul class="biblio">
+                  <li>Fassett, C. I., and J. W. Head III (2005), Fluvial sedimentary deposits on Mars: Ancient deltas in a crater lake in the Nili Fossae region, Geophys. Res. Lett., 32, L14201, doi:<a href="https://doi.org/10.1029/2005GL023456" target="_blank" rel="noopener">10.1029/2005GL023456</a>.</li>
+                  <li>Samuel C. Schon, James W. Head, Caleb I. Fassett, An overfilled lacustrine system and progradational delta in Jezero crater, Mars: Implications for Noachian climate, Planetary and Space Science, Volume 67, Issue 1, 2012, Pages 28-45, ISSN 0032-0633, <a href="https://doi.org/10.1016/j.pss.2012.02.003" target="_blank" rel="noopener">https://doi.org/10.1016/j.pss.2012.02.003</a>.</li>
+                  <li>Goudge, T. A., J. F. Mustard, J. W. Head, C. I. Fassett, and S. M. Wiseman (2015), Assessing the mineralogy of the watershed and fan deposits of the Jezero crater paleolake system, Mars. J. Geophys. Res. Planets, 120, 775–808, doi: <a href="https://doi.org/10.1002/2014JE004782" target="_blank" rel="noopener">10.1002/2014JE004782</a>.</li>
+                  <li>J. Alexander, M. J. Cooker, Moving boulders in flash floods and estimating flow conditions using boulder in ancient deposits. Sedimentology 63, 1582–1595 (2016). doi:<a href="https://doi.org/10.1111/sed.12274" target="_blank" rel="noopener">10.1111/sed.12274</a></li>
+                  <li>M. L. Huber, M. Lupker, S. F. Gallen, M. Christl, A. P. Gajurel, Timing of exotic, far-traveled boulder emplacement and paleo-burst flooding in the central Himalayas. Earth Surf. Dynam. 8, 769–787 (2020). doi:<a href="https://doi.org/10.5194/esurf-8-769-2020" target="_blank" rel="noopener">10.5194/esurf-8-769-2020</a></li>
+                </ul>
+              </div>
+              <button class="more" type="button" aria-expanded="false" aria-controls="sources-text" hidden>Read more</button>
           </div>
         </div>
       </div>
@@ -308,8 +326,7 @@
           <h2>Contact</h2>
           <div class="prose">
             <p>Questions and collaboration are welcome. Find us at the poster or use the email address below.</p>
-            <p class="person"><span class="name">Yuval Atias</span>
-              <a class="mail" data-u="yuvalatias" data-d="mail.tau.ac.il" href="#contact">yuvalatias [at] mail.tau.ac.il</a></p>
+            <p class="person"><a class="mail" data-u="yuvalatias" data-d="mail.tau.ac.il" href="#contact">yuvalatias [at] mail.tau.ac.il</a></p>
           </div>
 
           <h3>Authors and advisors</h3>
@@ -397,12 +414,16 @@
     measure(); update();
   })();
 
-  // Abstract: show a glimpse, with a Read more / Show less button
-  (function () {
-    var box = document.getElementById('abstract-text'), btn = box && box.parentNode.querySelector('.more');
-    if (!box || !btn) return;
-    var collapsed = false;
-    function glimpse() { var fs = parseFloat(getComputedStyle(box.querySelector('p')).fontSize); return Math.round(fs * 1.6 * 7.2); }
+  // Collapsible blocks (abstract, additional sources): a glimpse first, with a Read more / Show less button
+  function collapsible(boxId, lines, anchorId) {
+    var box = document.getElementById(boxId), btn = box && box.nextElementSibling;
+    if (!box || !btn || !btn.classList.contains('more')) return;
+    var anchor = document.getElementById(anchorId), collapsed = false;
+    function glimpse() {
+      var el = box.querySelector('p, li'), cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+      var lh = parseFloat(cs.lineHeight); if (isNaN(lh)) lh = fs * 1.5;
+      return Math.round(lh * lines);
+    }
     function setup() {
       if (box.scrollHeight < glimpse() + 80) { btn.hidden = true; return; }   // short enough: no button needed
       collapsed = true; box.classList.add('is-collapsed'); box.style.maxHeight = glimpse() + 'px'; btn.hidden = false;
@@ -416,15 +437,17 @@
       collapsed = true; box.style.maxHeight = box.scrollHeight + 'px'; void box.offsetHeight;   // start from the open height so it animates
       box.classList.add('is-collapsed'); box.style.maxHeight = glimpse() + 'px';
       btn.textContent = 'Read more'; btn.setAttribute('aria-expanded', 'false');
-      var top = document.getElementById('abstract').getBoundingClientRect().top;
-      if (top < 0) document.getElementById('abstract').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (anchor && anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     box.addEventListener('transitionend', function (e) { if (e.propertyName === 'max-height' && !collapsed) box.style.maxHeight = 'none'; });
     btn.addEventListener('click', function () { collapsed ? expand() : collapse(); });
     window.addEventListener('resize', function () { if (collapsed) box.style.maxHeight = glimpse() + 'px'; });
     setup();
     window.addEventListener('load', function () { if (collapsed) box.style.maxHeight = glimpse() + 'px'; });
-  })();
+  }
+  collapsible('abstract-text', 11.5 / 1.6, 'abstract');   // about 7 lines of abstract
+  collapsible('sources-text', 2.4, 'sources');            // a short glimpse of the sources
+
   // Gentle reveal as sections scroll into view
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
