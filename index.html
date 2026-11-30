@@ -129,9 +129,11 @@
   .more::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform .3s; }
   .more[aria-expanded="true"]::after { transform: translateY(0.1em) rotate(-135deg); }
   @media (prefers-reduced-motion: reduce) { .collapsible { transition: none; } }
+  .abstract .sources { margin-top: 2.6rem; }
+  .abstract h3.sub { margin: 0 0 1rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; color: var(--white); }
   .biblio { margin: 0; padding: 0 0 0 1.2rem; max-width: 50rem; color: var(--muted); font-size: 1rem; line-height: 1.6; }
   .biblio li { margin: 0 0 0.9rem; padding-left: 0.2rem; }
-  .biblio li::marker { color: var(--copper); }
+  .biblio li::marker { color: var(--text); }
   .biblio a { word-break: break-all; }
   /* tighter spacing so the mosaic peeks in right after the abstract glimpse */
   #abstract { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
@@ -164,7 +166,6 @@
   /* ---------- Contact ---------- */
   .rows { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(2.8rem, 7vh, 5rem) clamp(1.5rem, 5vw, 6rem); align-items: start; }
   @media (max-width: 52rem) { .rows { grid-template-columns: 1fr; gap: 1.2rem; } .rows h3 { margin-top: 1.8rem; } }
-  .rows.tight { row-gap: clamp(1.3rem, 3.2vh, 2.2rem); }
   .rows h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; color: var(--white); }
   .person .mail { word-break: break-word; font-size: 1.1rem; }
 
@@ -199,7 +200,7 @@
       <nav aria-label="Sections">
         <a href="#abstract">Abstract</a>
         <a href="#mosaic">Mosaic</a>
-        <a href="#results">Preliminary estimates</a>
+        <a href="#results">Preliminary Estimates</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -227,7 +228,7 @@
     <!-- ================= ABSTRACT ================= -->
     <section class="block" id="abstract">
       <div class="wrap">
-        <div class="rows tight reveal">
+        <div class="head reveal">
           <h2>Abstract</h2>
           <div class="prose">
             <div class="abstract collapsible" id="abstract-text">
@@ -238,13 +239,8 @@
                 <li><span>(1)</span> N. Mangold et al., Perseverance rover reveals an ancient delta-lake system and flood deposits at Jezero crater, Mars. Science <b>374</b>, 711-717 (2021). DOI: <a href="https://doi.org/10.1126/science.abl4051" target="_blank" rel="noopener">10.1126/science.abl4051</a></li>
                 <li><span>(2)</span> Kathir, B. S., Rice, M. S., Horgan, B. H. N., Mandon, L., Johnson, J. R., Stack, K. M., et al. (2025). Multispectral observations of float rocks used to investigate the origin of boulders on the western Jezero fan front, Mars. Journal of Geophysical Research: Planets, 130, e2024JE008702. <a href="https://doi.org/10.1029/2024JE008702" target="_blank" rel="noopener">https://doi.org/10.1029/2024JE008702</a></li>
               </ol>
-            </div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="abstract-text" hidden>Read more</button>
-          </div>
-
-          <h3>Additional sources</h3>
-          <div class="prose sources" id="sources">
-              <div class="sources-body collapsible" id="sources-text">
+              <div class="sources">
+                <h3 class="sub">Additional sources</h3>
                 <ul class="biblio">
                   <li>Fassett, C. I., and J. W. Head III (2005), Fluvial sedimentary deposits on Mars: Ancient deltas in a crater lake in the Nili Fossae region, Geophys. Res. Lett., 32, L14201, doi:<a href="https://doi.org/10.1029/2005GL023456" target="_blank" rel="noopener">10.1029/2005GL023456</a>.</li>
                   <li>Samuel C. Schon, James W. Head, Caleb I. Fassett, An overfilled lacustrine system and progradational delta in Jezero crater, Mars: Implications for Noachian climate, Planetary and Space Science, Volume 67, Issue 1, 2012, Pages 28-45, ISSN 0032-0633, <a href="https://doi.org/10.1016/j.pss.2012.02.003" target="_blank" rel="noopener">https://doi.org/10.1016/j.pss.2012.02.003</a>.</li>
@@ -253,11 +249,13 @@
                   <li>M. L. Huber, M. Lupker, S. F. Gallen, M. Christl, A. P. Gajurel, Timing of exotic, far-traveled boulder emplacement and paleo-burst flooding in the central Himalayas. Earth Surf. Dynam. 8, 769–787 (2020). doi:<a href="https://doi.org/10.5194/esurf-8-769-2020" target="_blank" rel="noopener">10.5194/esurf-8-769-2020</a></li>
                 </ul>
               </div>
-              <button class="more" type="button" aria-expanded="false" aria-controls="sources-text" hidden>Read more</button>
+            </div>
+            <button class="more" type="button" aria-expanded="false" aria-controls="abstract-text" hidden>Read more</button>
           </div>
         </div>
       </div>
     </section>
+
 
     <!-- ================= MOSAIC ================= -->
     <section class="block" id="mosaic">
@@ -288,7 +286,7 @@
     <section class="block" id="results">
       <div class="wrap">
         <div class="head reveal">
-          <h2>Preliminary estimates</h2>
+          <h2>Preliminary Estimates</h2>
           <div class="prose">
             <p><span class="ph">[Short introduction to the preliminary estimates. To be written.]</span></p>
           </div>
@@ -446,7 +444,6 @@
     window.addEventListener('load', function () { if (collapsed) box.style.maxHeight = glimpse() + 'px'; });
   }
   collapsible('abstract-text', 11.5 / 1.6, 'abstract');   // about 7 lines of abstract
-  collapsible('sources-text', 2.4, 'sources');            // a short glimpse of the sources
 
   // Gentle reveal as sections scroll into view
   var items = document.querySelectorAll('.reveal');
