@@ -121,6 +121,18 @@
   .refs li span { color: var(--copper-soft); margin-right: 0.35rem; }
   .refs a { word-break: break-all; }
 
+  /* collapsible abstract: a glimpse first, full text on demand (without JavaScript the full text just shows) */
+  .abstract { transition: max-height 0.7s cubic-bezier(.4, 0, .2, 1); }
+  .abstract.is-collapsed { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+  .more { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.07); color: var(--text); border: 0; border-radius: 999px; padding: 0.7rem 1.5rem; font: inherit; font-size: 1rem; cursor: pointer; transition: background .2s, color .2s; }
+  .more:hover { background: rgba(205, 123, 78, 0.24); color: var(--white); }
+  .more::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform .3s; }
+  .more[aria-expanded="true"]::after { transform: translateY(0.1em) rotate(-135deg); }
+  @media (prefers-reduced-motion: reduce) { .abstract { transition: none; } }
+  /* tighter spacing so the mosaic peeks in right after the abstract glimpse */
+  #abstract { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
+  #mosaic { padding-top: clamp(1.5rem, 4vh, 3rem); }
+
   /* placeholders: clearly visible so nothing is forgotten */
   .ph { color: var(--copper-soft); border-bottom: 1px dashed rgba(205, 123, 78, 0.65); }
 
@@ -214,7 +226,7 @@
         <div class="head reveal">
           <h2>Abstract</h2>
           <div class="prose">
-            <div class="abstract">
+            <div class="abstract" id="abstract-text">
               <p>Ancient fluvial systems on Mars provide key evidence for its hydrologic and climatic history, but the magnitude and duration of surface water flow on the planet remain poorly constrained. Jezero crater, which hosts one of the best-preserved delta deposits on Mars, offers a unique opportunity to investigate these primordial fluvial processes. Specifically, surveys by the High-Resolution Imaging Science Experiment (HiRISE; resolution 25&nbsp;cm/px) and the Mars 2020 Perseverance rover have uncovered a population of large (&gt;1&nbsp;m) boulders scattered across the delta, the inlet channels and the inverted channels<sup>(1)</sup>. Spectroscopic evidence demonstrate these boulders were displaced - either from outside the crater or from the eroded crater rim<sup>(2)</sup>. Here, we use the well-studied link between the morphology of displaced boulder fields and the properties of the flow that displaced them to constrain flow discharge and sediment content.</p>
               <p>We train the You Only Look Once (YOLO26) object detection convolutional neural network on 52,822 manually labeled boulders to map their distribution across the Jezero basin. Then, we use the model in inference mode to map 928,600 boulders in an area spanning 430&nbsp;km². To characterize this population quantitatively, we examined spatial variations in boulder density (along and across channel) and compute boulder-size frequency distributions. Our analysis shows boulders are primarily concentrated along the crater rim, the delta fan and the inverted channels - where they demonstrate poor along-channel downstream sorting and peak concentration near the channel center.</p>
               <p>These results support transport of the delta and inverted-channel boulders into the crater by sediment-rich flow. The poor downstream sorting indicates that transport was not competence-limited: the flow exceeded the entrainment threshold for the largest available clasts along its runout, consistent with repeated high-energy events rather than a single flood. Scaling established competence relations to the 98th-percentile clast (≈3.1&nbsp;m) yields a discharge two times higher than prior estimates<sup>(1)</sup>, comparable to mid-size terrestrial river floods.</p>
@@ -223,6 +235,7 @@
                 <li><span>(2)</span> Kathir, B. S. et al. (2025). JGR 130, e2024JE008702. <a href="https://doi.org/10.1029/2024JE008702" target="_blank" rel="noopener">https://doi.org/10.1029/2024JE008702</a></li>
               </ol>
             </div>
+            <button class="more" type="button" aria-expanded="false" aria-controls="abstract-text" hidden>Read more</button>
           </div>
         </div>
       </div>
@@ -382,6 +395,35 @@
     window.addEventListener('resize', function () { measure(); update(); });
     window.addEventListener('load', function () { measure(); update(); });
     measure(); update();
+  })();
+
+  // Abstract: show a glimpse, with a Read more / Show less button
+  (function () {
+    var box = document.getElementById('abstract-text'), btn = box && box.parentNode.querySelector('.more');
+    if (!box || !btn) return;
+    var collapsed = false;
+    function glimpse() { var fs = parseFloat(getComputedStyle(box.querySelector('p')).fontSize); return Math.round(fs * 1.6 * 7.2); }
+    function setup() {
+      if (box.scrollHeight < glimpse() + 80) { btn.hidden = true; return; }   // short enough: no button needed
+      collapsed = true; box.classList.add('is-collapsed'); box.style.maxHeight = glimpse() + 'px'; btn.hidden = false;
+    }
+    function expand() {
+      collapsed = false; box.classList.remove('is-collapsed');
+      box.style.maxHeight = box.scrollHeight + 'px';
+      btn.textContent = 'Show less'; btn.setAttribute('aria-expanded', 'true');
+    }
+    function collapse() {
+      collapsed = true; box.style.maxHeight = box.scrollHeight + 'px'; void box.offsetHeight;   // start from the open height so it animates
+      box.classList.add('is-collapsed'); box.style.maxHeight = glimpse() + 'px';
+      btn.textContent = 'Read more'; btn.setAttribute('aria-expanded', 'false');
+      var top = document.getElementById('abstract').getBoundingClientRect().top;
+      if (top < 0) document.getElementById('abstract').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    box.addEventListener('transitionend', function (e) { if (e.propertyName === 'max-height' && !collapsed) box.style.maxHeight = 'none'; });
+    btn.addEventListener('click', function () { collapsed ? expand() : collapse(); });
+    window.addEventListener('resize', function () { if (collapsed) box.style.maxHeight = glimpse() + 'px'; });
+    setup();
+    window.addEventListener('load', function () { if (collapsed) box.style.maxHeight = glimpse() + 'px'; });
   })();
   // Gentle reveal as sections scroll into view
   var items = document.querySelectorAll('.reveal');
