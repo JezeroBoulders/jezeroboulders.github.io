@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Jezero Boulders | Interactive mosaic</title>
+<meta name="description" content="Zoomable HiRISE mosaic of the Jezero Crater delta with 928,600 detected boulders.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000018">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000018'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23CD7B4E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ol.css">
+<style>
+:root { --space:#000018; --text:#E6E6EE; --muted:#B4B4C2; --fog:#9595A1; --white:#fff; --copper:#CD7B4E; --copper-soft:#E3996F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; --sans:"Gisha","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; background:#000; color:var(--text); font-family:var(--sans); overflow:hidden; }
+#map { position:fixed; inset:0; background:#000; touch-action:none; }
+a { color:var(--copper-soft); }
+.panel { position:fixed; left:1rem; top:1rem; z-index:5; max-width:min(21rem, calc(100vw - 2rem)); padding:0.8rem 1rem 0.95rem; border-radius:0.9rem;
+  background:rgba(12,12,38,0.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.panel .back { display:inline-block; margin-bottom:0.5rem; font-size:0.85rem; color:var(--muted); text-decoration:none; }
+.panel .back:hover { color:var(--white); }
+.panel h1 { margin:0 0 0.7rem; font-family:var(--serif); font-weight:600; font-size:1.15rem; color:var(--white); }
+.row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+button.chip { font:inherit; font-size:0.85rem; color:var(--text); background:rgba(255,255,255,0.09); border:0; border-radius:999px; padding:0.45rem 0.95rem; cursor:pointer; }
+button.chip:hover { background:rgba(205,123,78,0.3); color:var(--white); }
+label.tog { display:flex; align-items:center; gap:0.5rem; margin-top:0.75rem; font-size:0.9rem; color:var(--text); cursor:pointer; }
+label.tog input { accent-color:var(--copper); width:1.05rem; height:1.05rem; }
+#status { position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); z-index:6; font-size:0.85rem; color:var(--text); background:rgba(12,12,38,0.88); padding:0.45rem 0.9rem; border-radius:999px; }
+#status[hidden] { display:none; }
+#readout { position:fixed; left:1rem; bottom:1rem; z-index:5; font-size:0.75rem; color:var(--muted); background:rgba(12,12,38,0.7); padding:0.3rem 0.6rem; border-radius:0.5rem; }
+.ol-zoom { top:auto !important; left:auto !important; right:1rem; bottom:3.4rem; }
+.ol-control { background:transparent !important; }
+.ol-control button { width:2.2rem; height:2.2rem; font-size:1.2rem; color:var(--text); background:rgba(12,12,38,0.78) !important; border-radius:0.6rem; margin:0.2rem 0; }
+.ol-control button:hover { background:rgba(205,123,78,0.4) !important; }
+.ol-scale-line { left:auto; right:1rem; bottom:1rem; background:rgba(12,12,38,0.7) !important; border-radius:0.5rem; padding:0.2rem 0.4rem; }
+.ol-scale-line-inner { color:var(--text); border-color:var(--muted); font-size:0.72rem; }
+.ol-attribution { left:auto; right:6rem; bottom:1rem; }
+.ol-attribution ul { color:var(--fog); font-size:0.7rem; text-shadow:none; background:rgba(12,12,38,0.7); border-radius:0.5rem; padding:0.25rem 0.6rem; }
+.ol-attribution button { display:none; }
+@media (max-width:40rem) { #readout { display:none; } .ol-attribution { display:none; } }
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Zoomable map of the Jezero Crater delta mosaic with detected boulders"></div>
+<div class="panel">
+  <a class="back" href="../#mosaic">&larr; Back to the site</a>
+  <h1>The Full Mapped Mosaic</h1>
+  <div class="row">
+    <button class="chip" id="btn-whole" type="button">Whole mosaic</button>
+    <button class="chip" id="btn-delta" type="button">The delta</button>
+  </div>
+  <label class="tog"><input type="checkbox" id="tog-boulders" checked> Boulder detections</label>
+</div>
+<div id="status">Loading the map…</div>
+<div id="readout"></div>
+<noscript><p style="position:fixed;inset:30% 10% auto;color:#fff;text-align:center">This interactive map needs JavaScript.</p></noscript>
+<script src="ol.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "n": 928600,
+ "xy_bytes": 7428800,
+ "wh_bytes": 3714400,
+ "wh_unit": "0.1 px",
+ "sha256_xy": "948c29d9b3be215ccf4c59b90563f788bdb19687ce941a2a55f6d0479c67f1f2",
+ "sha256_wh": "42ebd7bb0c89c62f9643a3e28a55b45951baebfc474e27b651c8d6c209e2cf0c",
+ "source_csv": "inference/detections/slurm1237_yolo26m-p2_imgsz1024_seed23_2026-10-23/detections.csv",
+ "confidence_min": 0.26
+}
