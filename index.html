@@ -139,8 +139,6 @@
   #abstract { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
   #mosaic { padding-top: clamp(1.5rem, 4vh, 3rem); }
 
-  /* placeholders: clearly visible so nothing is forgotten */
-  .ph { color: var(--copper-soft); border-bottom: 1px dashed rgba(205, 123, 78, 0.65); }
 
 
   /* ---------- Mosaic ---------- */
@@ -154,14 +152,6 @@
   .mosaic figcaption { margin-top: 1rem; color: var(--fog); font-size: 0.97rem; line-height: 1.5; }
   .mosaic figcaption a { margin-right: 1.2rem; white-space: nowrap; }
 
-  /* ---------- Results placeholders ---------- */
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2.5vw, 2.2rem); margin-top: 3rem; }
-  @media (max-width: 52rem) { .cards { grid-template-columns: 1fr; } }
-  .card { background: var(--panel); padding: 1.7rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .card h3 { margin: 0 0 0.4rem; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--white); line-height: 1.25; }
-  .card p { margin: 0 0 1.1rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
-  .slot { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: 1rem; border: 1px dashed rgba(149, 149, 161, 0.45); color: var(--fog); font-size: 0.97rem; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 10px, transparent 10px 20px); }
-  .slot b { display: block; color: var(--copper-soft); font-weight: 600; margin-bottom: 0.2rem; }
 
   /* ---------- Contact ---------- */
   .rows { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(2.8rem, 7vh, 5rem) clamp(1.5rem, 5vw, 6rem); align-items: start; }
@@ -200,7 +190,6 @@
       <nav aria-label="Sections">
         <a href="#abstract">Abstract</a>
         <a href="#mosaic">Mosaic</a>
-        <a href="#results">Preliminary Estimates</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -261,7 +250,7 @@
     <section class="block" id="mosaic">
       <div class="wrap">
         <div class="head reveal">
-          <h2>The full mapped mosaic</h2>
+          <h2>The Full Mapped Mosaic</h2>
           <div class="prose">
             <p>Every boulder detected by the network across the full HiRISE mosaic of the Jezero delta region, drawn in red. Detections are mainly found along the flow lines, on the inverted channels of the delta.</p>
           </div>
@@ -278,41 +267,6 @@
               <a href="mosaic_overview.jpg" target="_blank" rel="noopener">Open full size</a>
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= RESULTS (placeholders) ================= -->
-    <section class="block" id="results">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2>Preliminary Estimates</h2>
-          <div class="prose">
-            <p><span class="ph">[Short introduction to the preliminary estimates. To be written.]</span></p>
-          </div>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <h3>Boulder density and size</h3>
-            <p><span class="ph">[Short description]</span></p>
-            <div class="slot"><span><b>Figure placeholder</b>Density and size maps of the delta</span></div>
-          </article>
-          <article class="card reveal">
-            <h3>No downstream sorting</h3>
-            <p><span class="ph">[Short description]</span></p>
-            <div class="slot"><span><b>Figure placeholder</b>Boulder diameter along channels</span></div>
-          </article>
-          <article class="card reveal">
-            <h3>Flow velocity and discharge</h3>
-            <p><span class="ph">[Short description]</span></p>
-            <div class="slot"><span><b>Figure placeholder</b>Velocity and discharge estimates</span></div>
-          </article>
-          <article class="card reveal">
-            <h3>Detection method</h3>
-            <p><span class="ph">[Short description]</span></p>
-            <div class="slot"><span><b>Figure placeholder</b>CNN boulder detection examples</span></div>
-          </article>
         </div>
       </div>
     </section>
