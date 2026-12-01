@@ -132,6 +132,14 @@
     presence = idx.levels; if (map) map.getLayers().forEach(function (l) { if (l.getSource && l.getSource() && l.getSource().refresh) l.getSource().refresh(); });
     return Promise.all([get(DATA + 'boulders_xy.f32'), get(DATA + 'boulders_wh.u16')]);
   }).then(function (bufs) {
+    // Safety check: positions and box sizes must describe the same boulders. If a cache served one old and one new file
+    // (this can happen for a few minutes after the data is updated), fetch fresh copies of both.
+    if (bufs[0].byteLength / 8 !== bufs[1].byteLength / 4) {
+      var fresh = '?v=' + Date.now();
+      return Promise.all([get(DATA + 'boulders_xy.f32' + fresh), get(DATA + 'boulders_wh.u16' + fresh)]);
+    }
+    return bufs;
+  }).then(function (bufs) {
     setPoints(new Float32Array(bufs[0]), new Uint16Array(bufs[1])); say('');
   }).catch(function (err) { say('The map data could not be loaded. Please try again later.'); if (window.console) console.error(err); });
 })();
